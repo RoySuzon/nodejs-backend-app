@@ -32,6 +32,9 @@ app.get('/api/health', (req, res) => {
 app.get('/api/users', async (req, res) => {
   try {
     const users = await prisma.user.findMany({
+      // include:{
+      //   userprofile:true
+      // },
       orderBy: { createdAt: 'desc' }
     });
     res.json(users);
@@ -118,4 +121,4 @@ process.on('SIGINT', async () => {
     console.log('Server closed');
     process.exit(0);
   });
-});x
+});
